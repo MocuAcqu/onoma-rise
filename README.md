@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="readme_img/banner.jpg" alt="音擬而起 OnomaRise — 你會唱《小星星》，但你「看」過它嗎？" width="100%">
+  <img src="src/assets/images/main-logo.png" alt="音擬而起 OnomaRise" width="40%">
 </p>
 
-<h1 align="center">音擬而起 OnomaRise</h1>
+<h1 align="center">讓抽象的音樂理論，直觀可見</h1>
 
 <p align="center">
-  <strong>讓抽象的音樂理論，直觀可見。</strong><br>
-  一套結合<b>音訊辨識</b>、<b>樂譜辨識</b>、<b>調性網路（Tonnetz）</b>與<b>互動樂理教材</b>的音樂學習輔助網站。
+  <strong>音擬而起 OnomaRise</strong> 是一套結合<b>音訊辨識</b>、<b>樂譜辨識</b>、<b>調性網路（Tonnetz）</b>與<b>互動樂理教材</b>的音樂學習輔助網站。
 </p>
 
 <p align="center">

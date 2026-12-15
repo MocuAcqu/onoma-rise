@@ -74,7 +74,7 @@ export const knowledgeTopics: KnowledgeTopic[] = [
     chapters: [
       { id: 'triads', title: '三和弦', route: '/knowledge/chord/triads', pages: [ { id: 'page-1' }, { id: 'page-2' }, { id: 'page-3' },] },
       { id: 'seventh-chords', title: '七和弦', route: '/knowledge/chord/seventh-chords', pages: [ { id: 'page-1' }, { id: 'page-2' },] },
-      { id: 'chord-symbols', title: '和弦記號', route: '/knowledge/chord/chord-symbols', pages: [ { id: 'page-1' }, { id: 'page-2' }, { id: 'page-3' }, ] },
+      { id: 'chord-symbols', title: '和弦記號與延伸和弦', route: '/knowledge/chord/chord-symbols', pages: [ { id: 'page-1' }, { id: 'page-2' } ] },
     ]
   },
   {

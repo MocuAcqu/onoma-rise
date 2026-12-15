@@ -23,6 +23,7 @@ type PianoKeyboardProps = {
   showOctaveNumbers?: boolean;
   onKeyClick?: (note: string, type: 'white' | 'black') => void;
   highlightNotes?: string[];
+  playSound?: boolean;
 };
 
 const pianoSampler = new Tone.Sampler({
@@ -70,6 +71,7 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
   showOctaveNumbers = false,
   onKeyClick,
   highlightNotes = [],
+  playSound = true,
 }) => {
 
   // 根據傳入的起點和終點音符，產生琴鍵
@@ -139,11 +141,13 @@ const PianoKeyboard: React.FC<PianoKeyboardProps> = ({
   };
 
   const playNote = useCallback((note: string, velocity: number, type: 'white' | 'black') => {
-    Tone.start(); 
-    pianoSampler.triggerAttackRelease(note, "2n", Tone.now(), velocity);
+    void Tone.start();
+    if (playSound) {
+      pianoSampler.triggerAttackRelease(note, "2n", Tone.now(), velocity);
+    }
     
     if (onKeyClick) { onKeyClick(note, type);}
-  }, [onKeyClick]);
+  }, [onKeyClick, playSound]);
 
   const highlightMidis = useMemo(() => {
     return highlightNotes.map(n => Tone.Frequency(n).toMidi());

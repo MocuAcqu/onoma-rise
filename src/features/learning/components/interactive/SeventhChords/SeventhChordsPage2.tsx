@@ -5,16 +5,28 @@ import PianoKeyboard from '../PianoKeyboard';
 import { getNoteY, generateChordNotes } from '../Triads/ChordUtils';
 import '../Triads/Triads.css';
 
+type TriadQuality = '大三和弦' | '小三和弦' | '減三和弦' | '增三和弦';
+type SeventhInterval = '大七度' | '小七度' | '減七度';
+
 const SEVENTH_CHORD_TYPES = [
-  { id: 'Major 7th', name: 'C 大七和弦 (Cmaj7)', notes: generateChordNotes('C', 'Major 7th', true) },
-  { id: 'Minor 7th', name: 'C 小七和弦 (Cm7)', notes: generateChordNotes('C', 'Minor 7th', true) },
-  { id: 'Dominant 7th', name: 'C 屬七和弦 (C7)', notes: generateChordNotes('C', 'Dominant 7th', true) },
-  { id: 'Minor Major 7th', name: 'C 小大七和弦 (Cm(maj7))', notes: generateChordNotes('C', 'Minor Major 7th', true) },
-  { id: 'Half Diminished 7th', name: 'C 半減七和弦 (Cø7)', notes: generateChordNotes('C', 'Half Diminished 7th', true) },
-  { id: 'Diminished 7th', name: 'C 減七和弦 (Co7)', notes: generateChordNotes('C', 'Diminished 7th', true) },
-  { id: 'Augmented 7th', name: 'C 增七和弦 (C+7)', notes: generateChordNotes('C', 'Augmented 7th', true) },
-  { id: 'Augmented Major 7th', name: 'C 增大七和弦 (C+(maj7))', notes: generateChordNotes('C', 'Augmented Major 7th', true) },
-];
+  { id: 'Major 7th', label: '大七和弦', triadQuality: '大三和弦', seventhInterval: '大七度', notes: generateChordNotes('C', 'Major 7th', true) },
+  { id: 'Minor 7th', label: '小七和弦', triadQuality: '小三和弦', seventhInterval: '小七度', notes: generateChordNotes('C', 'Minor 7th', true) },
+  { id: 'Dominant 7th', label: '屬七和弦', triadQuality: '大三和弦', seventhInterval: '小七度', notes: generateChordNotes('C', 'Dominant 7th', true) },
+  { id: 'Minor Major 7th', label: '小大七和弦', triadQuality: '小三和弦', seventhInterval: '大七度', notes: generateChordNotes('C', 'Minor Major 7th', true) },
+  { id: 'Half Diminished 7th', label: '半減七和弦', triadQuality: '減三和弦', seventhInterval: '小七度', notes: generateChordNotes('C', 'Half Diminished 7th', true) },
+  { id: 'Diminished 7th', label: '減七和弦', triadQuality: '減三和弦', seventhInterval: '減七度', notes: generateChordNotes('C', 'Diminished 7th', true) },
+  { id: 'Augmented 7th', label: '增七和弦', triadQuality: '增三和弦', seventhInterval: '小七度', notes: generateChordNotes('C', 'Augmented 7th', true) },
+  { id: 'Augmented Major 7th', label: '增大七和弦', triadQuality: '增三和弦', seventhInterval: '大七度', notes: generateChordNotes('C', 'Augmented Major 7th', true) },
+] satisfies ReadonlyArray<{
+  id: string;
+  label: string;
+  triadQuality: TriadQuality;
+  seventhInterval: SeventhInterval;
+  notes: string[];
+}>;
+
+const TRIAD_QUALITIES: TriadQuality[] = ['大三和弦', '小三和弦', '減三和弦', '增三和弦'];
+const SEVENTH_INTERVALS: SeventhInterval[] = ['大七度', '小七度', '減七度'];
 
 const getIntervalLabels = (notes: string[]) => {
     const diff1 = Tone.Frequency(notes[1]).toMidi() - Tone.Frequency(notes[0]).toMidi();
@@ -30,6 +42,20 @@ const SeventhChordsPage2 = () => {
   const [selectedId, setSelectedId] = useState('Major 7th');
   const chord = SEVENTH_CHORD_TYPES.find(c => c.id === selectedId)!;
   const intervals = getIntervalLabels(chord.notes);
+
+  const selectByTriadQuality = (triadQuality: TriadQuality) => {
+    const nextChord = SEVENTH_CHORD_TYPES.find(type => (
+      type.triadQuality === triadQuality && type.seventhInterval === chord.seventhInterval
+    )) ?? SEVENTH_CHORD_TYPES.find(type => type.triadQuality === triadQuality);
+    if (nextChord) setSelectedId(nextChord.id);
+  };
+
+  const selectBySeventhInterval = (seventhInterval: SeventhInterval) => {
+    const nextChord = SEVENTH_CHORD_TYPES.find(type => (
+      type.triadQuality === chord.triadQuality && type.seventhInterval === seventhInterval
+    )) ?? SEVENTH_CHORD_TYPES.find(type => type.seventhInterval === seventhInterval);
+    if (nextChord) setSelectedId(nextChord.id);
+  };
   
   // 計算三個標籤的位置
   const y1 = (getNoteY(chord.notes[0]) + getNoteY(chord.notes[1])) / 2;
@@ -40,11 +66,42 @@ const SeventhChordsPage2 = () => {
 
   return (
     <div className="chord-container">
-      <p className="page-content" style={{marginTop:'5%'}}>七和弦一共有「大七和弦、小七和弦、屬七和弦、小大七和弦、半減七和弦、減七和弦、增七和弦、增大七和弦」八種型態，是藉有「大/小/增/減三和弦」配對「大/小/減七度」來組成。</p>
-      
-      <select className="key-selector" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
-        {SEVENTH_CHORD_TYPES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
-      </select>
+      <div className="seventh-chord-heading">
+        <h3>七和弦的種類與組成</h3>
+        <p>以 C 為根音為例</p>
+      </div>
+      <div className="seventh-chord-selectors">
+        <label>
+          <span>七和弦類型</span>
+          <select className="key-selector" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
+            {SEVENTH_CHORD_TYPES.map(type => (
+              <option key={type.id} value={type.id}>{type.label}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          <span>三和弦性質</span>
+          <select
+            className="key-selector"
+            value={chord.triadQuality}
+            onChange={(e) => selectByTriadQuality(e.target.value as TriadQuality)}
+          >
+            {TRIAD_QUALITIES.map(quality => <option key={quality} value={quality}>{quality}</option>)}
+          </select>
+        </label>
+
+        <label>
+          <span>根音到七音</span>
+          <select
+            className="key-selector"
+            value={chord.seventhInterval}
+            onChange={(e) => selectBySeventhInterval(e.target.value as SeventhInterval)}
+          >
+            {SEVENTH_INTERVALS.map(interval => <option key={interval} value={interval}>{interval}</option>)}
+          </select>
+        </label>
+      </div>
 
       <div className="chord-comparison-layout">
         <div className="staff-with-labels">

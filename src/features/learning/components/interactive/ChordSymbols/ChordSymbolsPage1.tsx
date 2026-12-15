@@ -1,75 +1,71 @@
-import { useState, useRef, useEffect } from 'react';
-import * as Tone from 'tone';
-import './ChordSymbols.css'; 
+import { useState } from 'react';
+import ChordStaff from '../ChordStaff';
+import './ChordSymbols.css';
 
-const MAJOR_CHORDS = [
-  { name: 'C', notes: ['C4', 'E4', 'G4'], label: 'C' },
-  { name: 'Cmaj7', notes: ['C4', 'E4', 'G4', 'B4'], label: 'Cmaj7' },
-  { name: 'Cmaj9', notes: ['C4', 'E4', 'G4', 'B4', 'D5'], label: 'Cmaj9' },
-  { name: 'Cmaj11', notes: ['C4', 'E4', 'G4', 'B4', 'D5', 'F5'], label: 'Cmaj11' },
-  { name: 'Cmaj13', notes: ['C4', 'E4', 'G4', 'B4', 'D5', 'F5', 'A5'], label: 'Cmaj13' },
+const CHORD_SYMBOLS = [
+  { symbol: 'C', name: '大三和弦', noteNames: 'C–E–G', notes: ['C4', 'E4', 'G4'] },
+  { symbol: 'Cm', name: '小三和弦', noteNames: 'C–E♭–G', notes: ['C4', 'Eb4', 'G4'] },
+  { symbol: 'Caug', name: '增三和弦', noteNames: 'C–E–G♯', notes: ['C4', 'E4', 'G#4'] },
+  { symbol: 'Cdim', name: '減三和弦', noteNames: 'C–E♭–G♭', notes: ['C4', 'Eb4', 'Gb4'] },
+  { symbol: 'Cmaj7', name: '大七和弦', noteNames: 'C–E–G–B', notes: ['C4', 'E4', 'G4', 'B4'] },
+  { symbol: 'Cm7', name: '小七和弦', noteNames: 'C–E♭–G–B♭', notes: ['C4', 'Eb4', 'G4', 'Bb4'] },
+  { symbol: 'C7', name: '屬七和弦', noteNames: 'C–E–G–B♭', notes: ['C4', 'E4', 'G4', 'Bb4'] },
 ];
 
 const ChordSymbolsPage1 = () => {
-  const [activeChord, setActiveChord] = useState<string | null>(null);
-  const samplerRef = useRef<Tone.Sampler | null>(null);
+  const [selectedSymbol, setSelectedSymbol] = useState('C');
+  const selectedChord = CHORD_SYMBOLS.find(chord => chord.symbol === selectedSymbol) ?? CHORD_SYMBOLS[0];
 
-  useEffect(() => {
-    samplerRef.current = new Tone.Sampler({
-      urls: { C4: "C4.mp3", A4: "A4.mp3", "D#4": "Ds4.mp3" },
-      baseUrl: "https://tonejs.github.io/audio/salamander/"
-    }).toDestination();
-    return () => { samplerRef.current?.dispose(); };
-  }, []);
+  const selectByName = (name: string) => {
+    const chord = CHORD_SYMBOLS.find(item => item.name === name);
+    if (chord) setSelectedSymbol(chord.symbol);
+  };
 
-  // 先單音(Arpeggio)，後合聲(Chord)
-  const handlePlayChord = async (chordName: string, notes: string[]) => {
-    await Tone.start();
-    if (activeChord) return; 
-
-    setActiveChord(chordName);
-    const now = Tone.now();
-
-    notes.forEach((note, index) => {
-      samplerRef.current?.triggerAttackRelease(note, "4n", now + index * 0.4);
-    });
-
-    const chordStartTime = now + notes.length * 0.4 + 0.2;
-    samplerRef.current?.triggerAttackRelease(notes, "2n", chordStartTime);
-
-    setTimeout(() => setActiveChord(null), (notes.length * 400) + 2000);
+  const selectByNotes = (noteNames: string) => {
+    const chord = CHORD_SYMBOLS.find(item => item.noteNames === noteNames);
+    if (chord) setSelectedSymbol(chord.symbol);
   };
 
   return (
     <div className="chord-symbols-container">
       <p className="page-content">
-        除了三個音的「大三和弦」不加任何字尾之外，大七和弦以上都一律加上「maj」字尾，表示 major。此外，也可以用「Δ」符號來代替 maj 文字。
+        和弦記號是用來表示和弦根音、性質及其他組成音的符號，通常由音名、性質標記與數字組成，下方以Ｃ為根音舉例：
       </p>
 
-      <div className="chord-interactive-area">
-        <div className="staff-image-wrapper">
-          <img 
-            src="/assets/chord-major-staff.png"
-            alt="Major Chords Staff" 
-            className="staff-main-image"
-          />
-          
-          <div className="chord-hotzones">
-            {MAJOR_CHORDS.map((chord, index) => (
-              <div 
-                key={chord.name}
-                className={`chord-hotzone ${activeChord === chord.name ? 'active' : ''}`}
-                style={{ left: `${index * 20}%`, width: '20%' }} // 根據圖片比例調整
-                onClick={() => handlePlayChord(chord.name, chord.notes)}
-              >
-                <span className="chord-badge">{chord.label}</span>
-              </div>
+      <div className="chord-symbol-selectors">
+        <label>
+          <span>和弦記號</span>
+          <select value={selectedChord.symbol} onChange={(event) => setSelectedSymbol(event.target.value)}>
+            {CHORD_SYMBOLS.map(chord => (
+              <option key={chord.symbol} value={chord.symbol}>{chord.symbol}</option>
             ))}
-          </div>
-        </div>
+          </select>
+        </label>
+
+        <label>
+          <span>名稱</span>
+          <select value={selectedChord.name} onChange={(event) => selectByName(event.target.value)}>
+            {CHORD_SYMBOLS.map(chord => (
+              <option key={chord.symbol} value={chord.name}>{chord.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          <span>組成音</span>
+          <select value={selectedChord.noteNames} onChange={(event) => selectByNotes(event.target.value)}>
+            {CHORD_SYMBOLS.map(chord => (
+              <option key={chord.symbol} value={chord.noteNames}>{chord.noteNames}</option>
+            ))}
+          </select>
+        </label>
       </div>
 
-      <p className="instruction-text">點擊對應位置五線譜，聆聽和弦聲音</p>
+      <div className="chord-symbol-staff">
+        <ChordStaff notes={selectedChord.notes} />
+      </div>
+
+      <p className="instruction-text">切換任一選單查看和弦組成，點擊五線譜聆聽和弦聲音</p>
     </div>
   );
 };

@@ -24,7 +24,38 @@ const TriadsPage1 = () => {
 
   return (
     <div className="chord-container">
-      <p className="page-content" style={{marginTop:'5%'}}>和弦是指三個或以上不同音高的音，於同一時間發聲的組合。最基本的定義就是「三和弦」，也就是將一個音階中1、3、5共三個音堆疊起來，三個音分別是為根音（Root）、三度音（Third）與五度音（Fifth）。</p>
+      <section className="triad-intro" aria-label="和弦與三和弦介紹">
+        <section className="triad-intro-section">
+          <h3>什麼是和弦？</h3>
+          <p>
+            和弦是由多個音依照特定音程關係組合而成的聲音結構，通常由三個或以上的不同音級構成。
+          </p>
+        </section>
+
+        <section className="triad-intro-section">
+          <h3>什麼是三和弦？</h3>
+          <p>
+            三和弦（Triad）是最基本的和弦類型之一，由三個音依照三度音程堆疊而成。
+          </p>
+
+          <dl className="triad-note-roles">
+            <div>
+              <dt>根音</dt>
+              <dd>Root</dd>
+            </div>
+            <div>
+              <dt>三音</dt>
+              <dd>Third</dd>
+            </div>
+            <div>
+              <dt>五音</dt>
+              <dd>Fifth</dd>
+            </div>
+          </dl>
+
+          <p className="triad-example"><strong>例如：</strong>C 大三和弦由 C、E、G 三個音構成。</p>
+        </section>
+      </section>
       
       <select className="key-selector" value={selectedKey} onChange={e => setSelectedKey(e.target.value)}>
         {MAJOR_KEYS.map(key => (

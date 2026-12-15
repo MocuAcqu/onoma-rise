@@ -5,6 +5,24 @@ import { getNoteY, getAccidental } from './Triads/ChordUtils';
 
 type ChordStaffProps = {
   notes: string[];
+  highlightNotes?: string[];
+};
+
+const NOTE_LETTER_INDEX: Record<string, number> = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
+
+const getLedgerOffsets = (note: string) => {
+  const letter = note.charAt(0).toUpperCase();
+  const octave = Number(note.match(/-?\d+/)?.[0] ?? 4);
+  const noteIndex = octave * 7 + NOTE_LETTER_INDEX[letter];
+  const ledgerIndexes: number[] = [];
+
+  if (noteIndex <= 28) {
+    for (let index = 28; index >= noteIndex; index -= 2) ledgerIndexes.push(index);
+  } else if (noteIndex >= 40) {
+    for (let index = 40; index <= noteIndex; index += 2) ledgerIndexes.push(index);
+  }
+
+  return ledgerIndexes.map(index => -(index - noteIndex) * 8);
 };
 
 const pianoSampler = new Tone.Sampler({
@@ -12,7 +30,7 @@ const pianoSampler = new Tone.Sampler({
   baseUrl: "https://tonejs.github.io/audio/salamander/"
 }).toDestination();
 
-const ChordStaff: React.FC<ChordStaffProps> = ({ notes }) => {
+const ChordStaff: React.FC<ChordStaffProps> = ({ notes, highlightNotes = [] }) => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const playChord = useCallback(async () => {
@@ -35,12 +53,23 @@ const ChordStaff: React.FC<ChordStaffProps> = ({ notes }) => {
       <div className="chord-notes-stack">
         {notes.map(note => {
           const y = getNoteY(note);
-          const accidental = getAccidental(note); 
-          const needsLedger = note.startsWith('C4'); 
+          const accidental = getAccidental(note);
+          const ledgerOffsets = getLedgerOffsets(note);
+          const isHighlighted = highlightNotes.includes(note);
           
           return (
-            <div key={note} className="chord-note-item" style={{ bottom: `${y}px` }}>
-              {needsLedger && <div className="chord-ledger-line"></div>}
+            <div
+              key={note}
+              className={`chord-note-item ${isHighlighted ? 'extension-note' : ''}`}
+              style={{ bottom: `${y}px` }}
+            >
+              {ledgerOffsets.map(offset => (
+                <div
+                  key={offset}
+                  className="chord-ledger-line"
+                  style={{ transform: `translateY(${offset}px)` }}
+                ></div>
+              ))}
               {accidental && <span className="accidental-mark-staff">{accidental}</span>}
               <div className="chord-note-head"></div>
             </div>

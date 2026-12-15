@@ -26,8 +26,11 @@ const SeventhChordsPage1 = () => {
 
   return (
     <div className="chord-container">
-      <p className="page-content" style={{marginTop:'5%'}}>七和弦是指在原本的三和弦再加上第七度的音，共有四個音。</p>
-      
+      <div className="page-content seventh-chord-intro" style={{marginTop:'5%'}}>
+        <p>七和弦是在三和弦的基礎上，再加入一個七音所形成的四音和弦，根據三和弦的性質，以及根音與七音之間的音程關係，可以形成不同類型的七和弦。</p>
+        <p>常見的七和弦包含大七和弦、小七和弦、屬七和弦、半減七和弦及減七和弦等。</p>
+      </div>
+
       <select className="key-selector" value={selectedKey} onChange={e => setSelectedKey(e.target.value)}>
         {MAJOR_KEYS.map(key => (
           <option key={key} value={key}>{key} 大調</option>

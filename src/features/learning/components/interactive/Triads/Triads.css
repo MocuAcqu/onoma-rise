@@ -6,6 +6,130 @@
   width: 100%;
 }
 
+.triad-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+  margin-top: 5%;
+  text-align: left;
+}
+
+.triad-intro-section + .triad-intro-section {
+  padding-top: 0.5rem;
+}
+
+.triad-intro h3 {
+  margin: 0 0 0.35rem;
+  color: #244d5d;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.triad-intro p {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.triad-note-roles {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin: 0.65rem 0;
+}
+
+.triad-note-roles > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0 0.9rem;
+  border-left: 1px solid rgba(55, 117, 137, 0.22);
+}
+
+.triad-note-roles > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.triad-note-roles dt {
+  color: #377589;
+  font-weight: 800;
+}
+
+.triad-note-roles dd {
+  margin: 0;
+  color: #71828a;
+  font-size: 0.82rem;
+}
+
+.triad-intro .triad-example {
+  color: var(--color-text-primary);
+}
+
+.triad-harmony-intro {
+  width: 100%;
+  margin-top: 5%;
+  text-align: left;
+}
+
+.triad-harmony-intro h3 {
+  margin: 0 0 0.35rem;
+  color: #244d5d;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.triad-harmony-intro .page-content {
+  margin-top: 0;
+}
+
+.seventh-chord-intro {
+  gap: 0;
+}
+
+.seventh-chord-intro p {
+  margin: 0;
+}
+
+.seventh-chord-heading {
+  width: 100%;
+  text-align: left;
+}
+
+.seventh-chord-heading h3,
+.seventh-chord-heading p {
+  margin: 0;
+}
+
+.seventh-chord-selectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 760px;
+}
+
+.seventh-chord-selectors label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  text-align: left;
+}
+
+.seventh-chord-selectors label > span {
+  color: var(--color-text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.seventh-chord-selectors .key-selector {
+  width: 100%;
+  margin-bottom: 0;
+}
+
 .staff-chord-layout {
   display: flex;
   align-items: center;
@@ -179,6 +303,19 @@
 }
 
 @media (max-width: 768px) {
+  .triad-intro {
+    margin-top: 1.25rem;
+  }
+
+  .triad-note-roles > div {
+    padding: 0 0.55rem;
+  }
+
+  .seventh-chord-selectors {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+
   .chord-lab-bottom {
     flex-direction: column;
     gap: 4rem;

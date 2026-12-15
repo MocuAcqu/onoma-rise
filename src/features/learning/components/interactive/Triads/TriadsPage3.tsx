@@ -2,6 +2,7 @@ import { useState, useRef, useMemo } from 'react';
 import * as Tone from 'tone';
 import PianoKeyboard from '../PianoKeyboard';
 import '../PitchClassSet/PitchClassSet.css';
+import './Triads.css';
 
 const RATIOS = [
   { label: '3/2', val: 1.5 },
@@ -54,9 +55,12 @@ const TriadsPage3 = () => {
 
   return (
     <div className="pitch-set-container">
-      <p className="page-content" style={{marginTop:'5%'}}>
-        頻率若有「倍數」或是「小整數比」的音混雜在一起聽起來會比較和諧，其中五度約 3 : 2，大三度約 5 : 4。
-      </p>
+      <div className="triad-harmony-intro">
+        <h3>為什麼有些音程聽起來比較和諧？</h3>
+        <p className="page-content">
+          兩個音的頻率比例會影響我們對聲音和諧程度的感受。在純律中，完全五度的頻率比為 3:2，大三度則為 5:4。這些簡單的整數比例使兩音的部分泛音重合，因此在聽感上會比較和諧。
+        </p>
+      </div>
       <div className="harmonic-comparison-area">
         <div className="note-info-card">
           <span className="card-title">{baseNote}</span>

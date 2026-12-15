@@ -24,8 +24,7 @@ const TriadsPage2 = () => {
 
   return (
     <div className="chord-container">
-      <p className="page-content" style={{marginTop:'5%'}}>三和弦一共有「大、小、增、減」四種型態，主要受到兩個音之間的三度關係，因此會用升降記號來改變三和弦的形態。</p>
-      
+      <p className="page-content" style={{marginTop:'5%'}}>根據兩個三度音程的組合方式，三和弦可以分為四種類型：<strong>大三和弦、小三和弦、增三和弦、減三和弦</strong></p>
       <select className="key-selector" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
         {TRIAD_TYPES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
       </select>

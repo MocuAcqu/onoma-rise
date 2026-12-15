@@ -1,11 +1,12 @@
 import { useState, useRef, useMemo } from 'react';
 import * as Tone from 'tone';
 import PianoKeyboard from '../PianoKeyboard';
+import { frequencyToNearestNote, noteToFrequency } from './pitchFrequency';
 
 const RATIOS = [
   { label: '2', val: 2.0 },
   { label: '3/2', val: 1.5 },
-  { label: '4/3', val: 1.33 },
+  { label: '4/3', val: 4 / 3 },
   { label: '5/4', val: 1.25 },
   { label: '6/5', val: 1.2 },
   { label: '1/2', val: 0.5 }
@@ -18,6 +19,7 @@ const PitchClassSetPage4 = () => {
   const [ratio, setRatio] = useState(2.0);
   const [statusText, setStatusText] = useState('');
   const [isLocked, setIsLocked] = useState(false); 
+  const isLockedRef = useRef(false);
   
   const sampler = useRef(new Tone.Sampler({
     urls: { A3: "A3.mp3", C4: "C4.mp3", A4: "A4.mp3" },
@@ -26,35 +28,43 @@ const PitchClassSetPage4 = () => {
 
   // 計算目標資訊
   const info = useMemo(() => {
-    const baseFreq = Tone.Frequency(baseNote).toFrequency();
+    const baseFreq = noteToFrequency(baseNote);
     const targetFreq = baseFreq * ratio;
     // 找到最接近的琴鍵音名
-    const targetNote = Tone.Frequency(targetFreq).toNote();
+    const targetNote = frequencyToNearestNote(targetFreq);
     return { baseFreq, targetFreq, targetNote };
   }, [baseNote, ratio]);
 
   const playSequence = async (newBase?: string) => {
-    if (isLocked) return; 
+    if (isLockedRef.current) return;
     const currentBase = newBase || baseNote;
+    const currentBaseFreq = noteToFrequency(currentBase);
+    const currentTargetFreq = currentBaseFreq * ratio;
+
+    isLockedRef.current = true;
+    setIsLocked(true);
     await Tone.start();
-    setIsLocked(true); 
     
     // 播放序列邏輯
     const now = Tone.now();
     
     setStatusText('▶ 播放原音...');
-    sampler.current.triggerAttackRelease(currentBase, "2n", now);
+    sampler.current.triggerAttackRelease(currentBaseFreq, "2n", now);
     await delay(1500);
     
     setStatusText('▶ 播放計算後的音...');
-    sampler.current.triggerAttackRelease(info.targetNote, "2n", now + 1.5);
+    sampler.current.triggerAttackRelease(currentTargetFreq, "2n", now + 1.5);
 
     await delay(1500);
     
     setStatusText('♫ 播放合聲!');
-    sampler.current.triggerAttackRelease([currentBase, info.targetNote], "1n", now + 3);
+    sampler.current.triggerAttackRelease([currentBaseFreq, currentTargetFreq], "1n", now + 3);
 
-    setTimeout(() => {setStatusText(''); setIsLocked(false);}, 2000);
+    setTimeout(() => {
+      setStatusText('');
+      setIsLocked(false);
+      isLockedRef.current = false;
+    }, 2000);
   };
 
   return (
@@ -93,10 +103,10 @@ const PitchClassSetPage4 = () => {
         <PianoKeyboard 
             startNote="C3" endNote="B4" 
             onKeyClick={(note) => {
-            setBaseNote(note);
-            playSequence(note);
-            if (!isLocked) playSequence(note);
+              setBaseNote(note);
+              void playSequence(note);
             }} 
+            playSound={false}
             showWhiteKeyPitchNames
             showBlackKeyPitchNames 
         />

@@ -53,7 +53,6 @@ const SeventhChordsPage1 = lazy(() => import('../components/interactive/SeventhC
 const SeventhChordsPage2 = lazy(() => import('../components/interactive/SeventhChords/SeventhChordsPage2'));
 const ChordSymbolsPage1 = lazy(() => import('../components/interactive/ChordSymbols/ChordSymbolsPage1'));
 const ChordSymbolsPage2 = lazy(() => import('../components/interactive/ChordSymbols/ChordSymbolsPage2'));
-const ChordSymbolsPage3 = lazy(() => import('../components/interactive/ChordSymbols/ChordSymbolsPage3'));
 const TonnetzPage1 = lazy(() => import('../components/interactive/Tonnetz/TonnetzPage1'));
 const TonnetzPage2 = lazy(() => import('../components/interactive/Tonnetz/TonnetzPage2'));
 const TonnetzPage3 = lazy(() => import('../components/interactive/Tonnetz/TonnetzPage3'));
@@ -81,14 +80,8 @@ const ChapterContentPage = () => {
     return { topic: t, chapter: c };
   }, [topicId, chapterId]);
 
-  if (!topic || !chapter) {
-    return <div className="content-not-found">內容不存在</div>;
-  }
-
-  const totalPages = chapter.pages.length;
-
   useEffect(() => {
-    if (!chapterId) return;
+    if (!chapterId || !chapter) return;
 
     const fetchAndAddView = async () => {
       try {
@@ -106,7 +99,13 @@ const ChapterContentPage = () => {
     };
 
     fetchAndAddView();
-  }, [chapterId, currentUsername]);
+  }, [chapter, chapterId, currentUsername]);
+
+  if (!topic || !chapter) {
+    return <div className="content-not-found">內容不存在</div>;
+  }
+
+  const totalPages = chapter.pages.length;
 
   const handleLike = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -249,7 +248,6 @@ const ChapterContentPage = () => {
         switch (currentPageIndex) {
           case 0: return <ChordSymbolsPage1 />;
           case 1: return <ChordSymbolsPage2 />;
-          case 2: return <ChordSymbolsPage3 />;
           default: return <div>頁面不存在</div>;
       }
 

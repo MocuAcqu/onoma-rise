@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://onoma-rise.onrender.com"><strong>🎵 線上體驗 onoma-rise.onrender.com</strong></a>
+  <a href="https://onoma-rise.onrender.com"><strong>線上體驗 onoma-rise.onrender.com</strong></a>
 </p>
 
 <p align="center">
